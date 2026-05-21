@@ -7,7 +7,29 @@ const errorMiddleware = require('./middleware/errorMiddleware');
 const app = express();
 
 // CORS
-app.use(cors({ origin: 'https://zoronal-assisment-1.onrender.com', methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] }));
+const allowedOrigins = [
+  'https://zoronal-assisment-1.onrender.com',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173',
+];
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new Error(`Not allowed by CORS: ${origin}`));
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // JSON body parser
 app.use(express.json());

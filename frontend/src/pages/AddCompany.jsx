@@ -12,6 +12,34 @@ const initialForm = {
   description: '',
 };
 
+const Field = ({ label, name, placeholder, required, type = 'text', as, value, onChange, error }) => (
+  <div>
+    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+      {label} {required && <span className="text-red-500">*</span>}
+    </label>
+    {as === 'textarea' ? (
+      <textarea
+        name={name}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        rows={4}
+        className={`input-field resize-none ${error ? 'input-error' : ''}`}
+      />
+    ) : (
+      <input
+        type={type}
+        name={name}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        className={`input-field ${error ? 'input-error' : ''}`}
+      />
+    )}
+    {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+  </div>
+);
+
 const AddCompany = () => {
   const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
@@ -52,36 +80,6 @@ const AddCompany = () => {
     }
   };
 
-  const Field = ({ label, name, placeholder, required, type = 'text', as }) => (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1.5">
-        {label} {required && <span className="text-red-500">*</span>}
-      </label>
-      {as === 'textarea' ? (
-        <textarea
-          name={name}
-          value={form[name]}
-          onChange={handleChange}
-          placeholder={placeholder}
-          rows={4}
-          className={`input-field resize-none ${errors[name] ? 'input-error' : ''}`}
-        />
-      ) : (
-        <input
-          type={type}
-          name={name}
-          value={form[name]}
-          onChange={handleChange}
-          placeholder={placeholder}
-          className={`input-field ${errors[name] ? 'input-error' : ''}`}
-        />
-      )}
-      {errors[name] && (
-        <p className="text-red-500 text-xs mt-1">{errors[name]}</p>
-      )}
-    </div>
-  );
-
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <div className="mb-6">
@@ -91,12 +89,12 @@ const AddCompany = () => {
 
       <div className="card p-8">
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <Field label="Company Name" name="companyName" placeholder="e.g. Graffersid Web and App Development" required />
-          <Field label="Logo URL" name="logo" placeholder="https://example.com/logo.png" />
-          <Field label="Location" name="location" placeholder="816, Shekhar Central, Manorama Ganj, AB road, Indore" required />
-          <Field label="City" name="city" placeholder="Indore" required />
-          <Field label="Founded On" name="foundedOn" placeholder="01-01-2016" required />
-          <Field label="Description" name="description" placeholder="Brief description about the company..." as="textarea" />
+          <Field label="Company Name" name="companyName" placeholder="e.g. Graffersid Web and App Development" required value={form.companyName} onChange={handleChange} error={errors.companyName} />
+          <Field label="Logo URL" name="logo" placeholder="https://example.com/logo.png" value={form.logo} onChange={handleChange} error={errors.logo} />
+          <Field label="Location" name="location" placeholder="816, Shekhar Central, Manorama Ganj, AB road, Indore" required value={form.location} onChange={handleChange} error={errors.location} />
+          <Field label="City" name="city" placeholder="Indore" required value={form.city} onChange={handleChange} error={errors.city} />
+          <Field label="Founded On" name="foundedOn" placeholder="01-01-2016" required value={form.foundedOn} onChange={handleChange} error={errors.foundedOn} />
+          <Field label="Description" name="description" placeholder="Brief description about the company..." as="textarea" value={form.description} onChange={handleChange} error={errors.description} />
 
           <div className="flex gap-3 pt-2">
             <button
