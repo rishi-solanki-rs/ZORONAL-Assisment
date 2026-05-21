@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #f8f8fb;
+    color: #1a1a2e;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-5 py-2.5 rounded-lg font-medium hover:bg-primary-600 active:bg-primary-700 transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-200 rounded-lg py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all duration-150 bg-white placeholder:text-gray-400;
+  }
+
+  .input-error {
+    @apply border-red-400 focus:ring-red-200 focus:border-red-400;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-gray-100 shadow-card hover:shadow-card-hover transition-shadow duration-200;
+  }
+}
+
+/* Toast customization */
+.Toastify__toast {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 14px !important;
+  border-radius: 10px !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c4b5d9; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #7B2FBE; }
