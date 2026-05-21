@@ -7,7 +7,7 @@ const errorMiddleware = require('./middleware/errorMiddleware');
 const app = express();
 
 // CORS
-app.use(cors({ origin: '*', methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] }));
+app.use(cors({ origin: 'https://zoronal-assisment-1.onrender.com', methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] }));
 
 // JSON body parser
 app.use(express.json());
