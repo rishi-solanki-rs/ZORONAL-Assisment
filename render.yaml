@@ -1,13 +1,5 @@
 services:
   - type: web
-    name: reviewrate-backend
-    env: node
-    rootDir: backend
-    buildCommand: npm install
-    startCommand: npm start
-    autoDeploy: true
-
-  - type: web
     name: reviewrate-frontend
     env: static
     rootDir: frontend
